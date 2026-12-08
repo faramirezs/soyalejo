@@ -115,7 +115,15 @@ test("HTML documents reject unsupported negotiated representations", async () =>
 });
 
 test("removed pages and case studies are real 404 responses", async () => {
-	for (const path of ["/about", "/contact", "/privacy", "/work/sumup-lexware-fail-closed"]) {
+	for (const path of [
+		"/about",
+		"/contact",
+		"/privacy",
+		"/work/sumup-lexware-fail-closed",
+		"/work/hamberger-invoices-lexware",
+		"/work/payout-evidence-attachments",
+		"/work/jurisdata-ticket-intake",
+	]) {
 		const response = await fetchPage(path);
 		assert.equal(response.status, 404, path);
 		assert.match(await response.text(), /Page not found/, path);
@@ -136,10 +144,26 @@ test("work page renders the career timeline and Markdown", async () => {
 	assert.match(html, /<h1[^>]*>Work<\/h1>/);
 	assert.match(html, /class="entry-sections"/);
 	assert.match(html, /class="entry-meta"/);
-	assert.match(html, /Ko Kitchen/);
-	assert.match(html, /JurisDATA/);
-	assert.match(html, /42 Berlin/);
-	assert.match(html, /20XX/);
+	for (const company of [
+		"Ko Kitchen",
+		"42 Berlin",
+		"Freelance",
+		"JurisDATA",
+		"Impulso Raiz",
+		"Municipality of El Retiro",
+		"Serenata Paisa",
+	]) {
+		assert.match(html, new RegExp(company), company);
+	}
+	assert.match(html, /Aug 2024 – Present/);
+	assert.match(html, /Apr 2024 – Jul 2026/);
+	assert.match(html, /Jan 2013 – Oct 2016/);
+	assert.match(html, /href="https:\/\/club\.kokitchen\.berlin\/"/);
+	assert.match(html, /Software Engineering, Core Curriculum/);
+	assert.match(html, /Antioquia, Colombia/);
+	assert.doesNotMatch(html, /20XX/);
+	assert.doesNotMatch(html, /Selected work/i);
+	assert.doesNotMatch(html, /href="\/work\//);
 	assert.doesNotMatch(html, /Case Stud/i);
 
 	const markdown = await fetchPage("/work", "text/markdown");
@@ -147,8 +171,12 @@ test("work page renders the career timeline and Markdown", async () => {
 	assert.equal(markdown.status, 200);
 	assert.equal(markdown.headers.get("content-type"), "text/markdown; charset=utf-8");
 	assert.match(body, /^# Work/m);
+	assert.match(body, /## \[Ko Kitchen\]\(https:\/\/club\.kokitchen\.berlin\/\)/);
 	assert.match(body, /## \[JurisDATA\]\(https:\/\/jurisdata\.me\)/);
-	assert.match(body, /Automation & Integrations Engineer/);
+	assert.match(body, /## \[42 Berlin\]\(https:\/\/42berlin\.de\)/);
+	assert.match(body, /\*\*Software Engineer\*\* · Berlin — Aug 2024 – Present/);
+	assert.match(body, /1,870 hours/);
+	assert.doesNotMatch(body, /soyalejo\.com\/work\//);
 });
 
 test("llms.txt describes only home and work", async () => {

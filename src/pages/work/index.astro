@@ -4,6 +4,7 @@ import { markdownResponse } from "../../lib/markdown";
 
 interface Role {
 	title: string;
+	location: string;
 	dates: string;
 	bullets: string[];
 }
@@ -15,43 +16,117 @@ interface Entry {
 	roles: Role[];
 }
 
-// Placeholder dates and one-line summaries until Alejandro supplies the final
-// timeline. Keep this array as the single source of truth for /work.
 const entries: Entry[] = [
 	{
 		company: "Ko Kitchen",
-		href: null,
-		range: "20XX — Present",
+		href: "https://club.kokitchen.berlin/",
+		range: "Aug 2024 – Present",
 		roles: [
 			{
-				title: "Automation & Integrations Engineer",
-				dates: "20XX — Present",
-				bullets: ["Accounting and document automation."],
-			},
-		],
-	},
-	{
-		company: "JurisDATA",
-		href: "https://jurisdata.me",
-		range: "20XX — 20XX",
-		roles: [
-			{
-				title: "Co-founder",
-				dates: "20XX — 20XX",
-				bullets: ["Automated intake and guidance workflow."],
+				title: "Software Engineer",
+				location: "Berlin",
+				dates: "Aug 2024 – Present",
+				bullets: [
+					"Built the membership platform end to end: FastAPI backend, React frontend and back office, running prepaid meal subscriptions and corporate gift cards on SumUp payments, deployed on Vercel, Render and Neon Postgres.",
+					"Built accounting automation that turns daily SumUp sales, refunds and payouts into traceable Lexware documents, designed to stop uncertain data for review instead of posting a guess.",
+					"Turned supplier PDFs into duplicate-free accounting records and attached the matching evidence to every voucher.",
+					"Designed ETL pipelines on PostgreSQL with Alembic that turn business and finance data into reporting that operations use daily.",
+				],
 			},
 		],
 	},
 	{
 		company: "42 Berlin",
 		href: "https://42berlin.de",
-		range: "20XX — 20XX",
+		range: "Apr 2024 – Jul 2026",
 		roles: [
 			{
-				title: "Software Engineering",
-				dates: "20XX — 20XX",
+				title: "Software Engineering, Core Curriculum",
+				location: "Berlin",
+				dates: "Apr 2024 – Jul 2026",
 				bullets: [
-					"C, C++, Unix, networking, concurrency, and systems programming.",
+					"1,870 hours of C/C++, algorithms, data structures, Unix, networking and concurrency across 24 projects, seven of them graded above 100.",
+					"Built an HTTP/1.1 server in C++ and a Unix shell, and led a five-person team on a six-service capstone.",
+				],
+			},
+		],
+	},
+	{
+		company: "Freelance",
+		href: null,
+		range: "Jan 2019 – Aug 2024",
+		roles: [
+			{
+				title: "Automation & Digital Systems Specialist",
+				location: "Remote",
+				dates: "Jan 2019 – Aug 2024",
+				bullets: [
+					"Built websites, CRM workflows, reporting systems and automation for small-business clients.",
+					"Managed Google Ads, A/B tests, conversion tracking and programmatic campaign delivery at scale.",
+					"Built business-intelligence dashboards and found process gaps to automate with APIs and off-the-shelf tools.",
+				],
+			},
+		],
+	},
+	{
+		company: "JurisDATA",
+		href: "https://jurisdata.me",
+		range: "Jan 2019 – Dec 2022",
+		roles: [
+			{
+				title: "Co-founder & Product Lead",
+				location: "Remote",
+				dates: "Jan 2019 – Dec 2022",
+				bullets: [
+					"Co-founded a legal-tech platform that turned SEO traffic into personalised ticket intake and next-step guidance.",
+					"Connected SIMIT ticket retrieval through Bright Data with Airtable, Hookdeck and Twilio WhatsApp and email.",
+					"Helped more than 50,000 people receive case-specific information and next-step guidance.",
+				],
+			},
+		],
+	},
+	{
+		company: "Impulso Raiz",
+		href: null,
+		range: "Jan 2017 – Dec 2018",
+		roles: [
+			{
+				title: "Co-founder",
+				location: "Medellín",
+				dates: "Jan 2017 – Dec 2018",
+				bullets: [
+					"Co-founded a B2B SaaS company for real estate businesses, led product decisions and worked with developers to ship them.",
+					"Built the Google Ads integration that automated campaigns and data feeds for clients.",
+				],
+			},
+		],
+	},
+	{
+		company: "Municipality of El Retiro",
+		href: null,
+		range: "Jan 2014 – Dec 2018",
+		roles: [
+			{
+				title: "Council Member",
+				location: "Antioquia, Colombia",
+				dates: "Jan 2014 – Dec 2018",
+				bullets: [
+					"Elected to the municipal council, working on public budgets, local laws and oversight of the mayor's office.",
+				],
+			},
+		],
+	},
+	{
+		company: "Serenata Paisa",
+		href: null,
+		range: "Jan 2013 – Oct 2016",
+		roles: [
+			{
+				title: "Ecommerce Specialist",
+				location: "Medellín",
+				dates: "Jan 2013 – Oct 2016",
+				bullets: [
+					"Built an e-commerce checkout flow and shopping cart, plus dashboards for marketing ROI, conversions and costs.",
 				],
 			},
 		],
@@ -66,7 +141,7 @@ ${entries
 		const roles = entry.roles
 			.map(
 				(role) =>
-					`**${role.title}** — ${role.dates}\n\n${role.bullets.map((bullet) => `- ${bullet}`).join("\n")}`,
+					`**${role.title}** · ${role.location} — ${role.dates}\n\n${role.bullets.map((bullet) => `- ${bullet}`).join("\n")}`,
 			)
 			.join("\n\n");
 		return `## ${company}\n\n${roles}`;
@@ -101,7 +176,9 @@ if (markdownPage) return markdownPage;
 							{entry.roles.map((role) => (
 								<div class="entry-role">
 									<p class="entry-subtitle">
-										<span class="entry-role-title">{role.title}</span>
+										<span class="entry-role-title">
+											{role.title} · {role.location}
+										</span>
 										<span class="entry-role-years">{role.dates}</span>
 									</p>
 									<ul>
@@ -120,8 +197,9 @@ if (markdownPage) return markdownPage;
 </Base>
 
 <style>
-	/* Timeline layout mirrors sourabhbajaj.com/work: 132px date rail,
-	   22px gap, 28px between entries, 22px above each entry. */
+	/* Timeline layout mirrors sourabhbajaj.com/work: date rail, 22px gap,
+	   28px between entries, 22px above each entry. The rail is 150px because
+	   "Jan 2019 – Aug 2024" does not fit the reference's 132px at 14px. */
 	.work-page {
 		width: min(720px, 100% - 32px);
 		margin: 0 auto;
@@ -150,7 +228,7 @@ if (markdownPage) return markdownPage;
 
 	.entry {
 		display: grid;
-		grid-template-columns: 132px minmax(0, 1fr);
+		grid-template-columns: 150px minmax(0, 1fr);
 		gap: 22px;
 		padding-top: 22px;
 		border-top: 1px solid var(--color-border);
