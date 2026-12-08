@@ -1,278 +1,233 @@
 ---
-export const prerender = false;
-
-import {
-	getEmDashCollection,
-	getTaxonomyTerms,
-	getTermsForEntries,
-} from "emdash";
 import Base from "../../layouts/Base.astro";
 import { markdownResponse } from "../../lib/markdown";
 
-// Get filter from query param. When set, push the filter down to the
-// database via `where` instead of loading every project and filtering
-// in JS — that pattern scales O(projects × terms-per-project) and
-// blows up the moment you have more than a couple of dozen entries.
-const activeTag = Astro.url.searchParams.get("tag");
+interface Role {
+	title: string;
+	dates: string;
+	bullets: string[];
+}
 
-const [{ entries: sortedProjects, cacheHint }, tags] = await Promise.all([
-	getEmDashCollection("projects", {
-		orderBy: { published_at: "desc" },
-		...(activeTag ? { where: { tag: activeTag } } : {}),
-	}),
-	getTaxonomyTerms("tag"),
-]);
+interface Entry {
+	company: string;
+	href: string | null;
+	range: string;
+	roles: Role[];
+}
 
-if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+// Placeholder dates and one-line summaries until Alejandro supplies the final
+// timeline. Keep this array as the single source of truth for /work.
+const entries: Entry[] = [
+	{
+		company: "Ko Kitchen",
+		href: null,
+		range: "20XX — Present",
+		roles: [
+			{
+				title: "Automation & Integrations Engineer",
+				dates: "20XX — Present",
+				bullets: ["Accounting and document automation."],
+			},
+		],
+	},
+	{
+		company: "JurisDATA",
+		href: "https://jurisdata.me",
+		range: "20XX — 20XX",
+		roles: [
+			{
+				title: "Co-founder",
+				dates: "20XX — 20XX",
+				bullets: ["Automated intake and guidance workflow."],
+			},
+		],
+	},
+	{
+		company: "42 Berlin",
+		href: "https://42berlin.de",
+		range: "20XX — 20XX",
+		roles: [
+			{
+				title: "Software Engineering",
+				dates: "20XX — 20XX",
+				bullets: [
+					"C, C++, Unix, networking, concurrency, and systems programming.",
+				],
+			},
+		],
+	},
+];
 
-// Single batched JOIN for the tag pills shown on each card, instead of
-// one getEntryTerms() round-trip per card.
-const tagsByEntry = await getTermsForEntries(
-	"projects",
-	sortedProjects.map((p) => p.data.id),
-	"tag",
-);
-const projectsWithTags = sortedProjects.map((project) => ({
-	project,
-	projectTags: tagsByEntry.get(project.data.id) ?? [],
-}));
+const markdown = `# Work
 
-const tutorials = projectsWithTags
-	.map(({ project, projectTags }) => {
-		const title = project.data.title ?? "Untitled";
-		const context = [project.data.client, project.data.year].filter(Boolean).join(", ");
-		const tags = projectTags.map((tag) => tag.label).join(", ");
-		return `## [${title}](https://soyalejo.com/work/${project.id})
-
-${project.data.summary || "No summary available."}
-
-${context ? `Context: ${context}.` : ""}${tags ? ` Technologies: ${tags}.` : ""}`;
+${entries
+	.map((entry) => {
+		const company = entry.href ? `[${entry.company}](${entry.href})` : entry.company;
+		const roles = entry.roles
+			.map(
+				(role) =>
+					`**${role.title}** — ${role.dates}\n\n${role.bullets.map((bullet) => `- ${bullet}`).join("\n")}`,
+			)
+			.join("\n\n");
+		return `## ${company}\n\n${roles}`;
 	})
-	.join("\n\n");
-const markdownPage = Astro.locals.prefersMarkdown
-	? markdownResponse(`# Technical tutorials and case studies
+	.join("\n\n")}
+`;
 
-Automation, integrations, accounting systems, document processing, open-source tooling, and systems engineering.
-
-${tutorials}
-`)
-	: null;
-
+const markdownPage = Astro.locals.prefersMarkdown ? markdownResponse(markdown) : null;
 if (markdownPage) return markdownPage;
 ---
 
 <Base
-	title={activeTag
-		? `${tags.find((t) => t.slug === activeTag)?.label || activeTag} — Case Studies`
-		: "Case Studies"}
+	title="Work"
+	description="Work timeline for Alejandro Ramírez, Automation and Integrations Engineer."
 >
-	<section class="work-header">
-		<h1>Case Studies</h1>
-		<p class="work-intro">
-			Automation, integrations, accounting systems, and open-source engineering.
-		</p>
+	<div class="work-page">
+		<header class="page-header">
+			<h1>Work</h1>
+		</header>
 
-		{
-			tags.length > 0 && (
-				<nav class="tag-filters" aria-label="Filter by tag">
-					{tags.map((tag) => (
-						<a
-							href={`/work?tag=${tag.slug}`}
-							class:list={["tag-filter", { active: activeTag === tag.slug }]}
-						>
-							{tag.label}
-						</a>
-					))}
-					{activeTag && (
-						<a href="/work" class="tag-clear" aria-label="Clear filter">
-							Clear
-						</a>
-					)}
-				</nav>
-			)
-		}
-	</section>
-
-	{
-		projectsWithTags.length > 0 ? (
-			<section class="projects">
-				<ul class="project-list">
-					{projectsWithTags.map(({ project, projectTags }) => (
-						<li class="project-list-item">
-							<a href={`/work/${project.id}`} class="project-list-link">
-								<h2>{project.data.title ?? "Untitled"}</h2>
-								<div class="project-list-meta">
-									{project.data.client && <span>{project.data.client}</span>}
-									{project.data.client && project.data.year && (
-										<span aria-hidden="true">·</span>
-									)}
-									{project.data.year && <span>{project.data.year}</span>}
-								</div>
-								{project.data.summary && <p>{project.data.summary}</p>}
-							</a>
-							{
-								projectTags.length > 0 && (
-									<p class="project-list-tags">
-										{projectTags.map((tag) => (
-											<a href={`/work?tag=${tag.slug}`}>{tag.label}</a>
-										))}
+		<div class="entry-sections">
+			{
+				entries.map((entry) => (
+					<section class="entry">
+						<div class="entry-meta">
+							<p>{entry.range}</p>
+						</div>
+						<div class="entry-body">
+							<h2>
+								{entry.href ? <a href={entry.href}>{entry.company}</a> : entry.company}
+							</h2>
+							{entry.roles.map((role) => (
+								<div class="entry-role">
+									<p class="entry-subtitle">
+										<span class="entry-role-title">{role.title}</span>
+										<span class="entry-role-years">{role.dates}</span>
 									</p>
-								)
-							}
-						</li>
-					))}
-				</ul>
-			</section>
-		) : (
-			<section class="empty-state">
-				{activeTag ? (
-					<>
-						<p>No projects found with this tag.</p>
-						<a href="/work" class="btn">
-							View all projects
-						</a>
-					</>
-				) : (
-					<>
-						<p>No projects yet. Add your first project in the admin panel.</p>
-						<a href="/_emdash/admin/content/projects/new" class="btn">
-							Add a project
-						</a>
-					</>
-				)}
-			</section>
-		)
-	}
+									<ul>
+										{role.bullets.map((bullet) => (
+											<li>{bullet}</li>
+										))}
+									</ul>
+								</div>
+							))}
+						</div>
+					</section>
+				))
+			}
+		</div>
+	</div>
 </Base>
 
 <style>
-	.work-header,
-	.projects {
-		max-width: 52rem;
+	/* Timeline layout mirrors sourabhbajaj.com/work: 132px date rail,
+	   22px gap, 28px between entries, 22px above each entry. */
+	.work-page {
+		width: min(720px, 100% - 32px);
 		margin: 0 auto;
-		padding-inline: var(--spacing-lg);
+		padding: 48px 0 72px;
+		font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+		font-size: 16px;
+		line-height: 1.65;
 	}
 
-	.work-header {
-		padding-top: var(--spacing-2xl);
-		padding-bottom: var(--spacing-2xl);
+	.page-header {
+		margin-bottom: 28px;
 	}
 
-	.work-header h1 {
-		font-family: var(--font-body);
-		font-size: var(--font-size-4xl);
-		font-weight: 700;
-		letter-spacing: var(--tracking-tight);
-		margin-bottom: var(--spacing-sm);
+	h1 {
+		margin: 0;
+		font-family: Georgia, "Times New Roman", serif;
+		font-size: clamp(26px, 3.6vw, 30px);
+		font-weight: 400;
+		line-height: 1.1;
 	}
 
-	.work-intro {
-		font-size: var(--font-size-lg);
-		color: var(--color-muted);
+	.entry-sections {
+		display: grid;
+		gap: 28px;
 	}
 
-	.tag-filters {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--spacing-md);
-		margin-top: var(--spacing-xl);
-	}
-
-	.tag-filter,
-	.tag-clear {
-		color: var(--color-muted);
-		font-size: var(--font-size-sm);
-		text-decoration-color: transparent;
-		text-underline-offset: 0.35em;
-	}
-
-	.tag-filter:hover,
-	.tag-filter.active,
-	.tag-clear:hover {
-		color: var(--color-brand);
-		text-decoration-color: currentColor;
-	}
-
-	.projects {
-		padding-bottom: var(--spacing-4xl);
-	}
-
-	.project-list {
-		list-style: none;
+	.entry {
+		display: grid;
+		grid-template-columns: 132px minmax(0, 1fr);
+		gap: 22px;
+		padding-top: 22px;
 		border-top: 1px solid var(--color-border);
 	}
 
-	.project-list-item {
-		padding: var(--spacing-xl) 0;
-		border-bottom: 1px solid var(--color-border);
+	.entry-meta {
+		align-self: start;
 	}
 
-	.project-list-link {
-		display: block;
-		text-decoration: none;
+	.entry-meta p {
+		margin: 0;
+		color: var(--color-brand);
+		font-size: 14px;
+		font-weight: 500;
+		line-height: 1.6;
 	}
 
-	.project-list-link h2 {
-		font-family: var(--font-body);
-		font-size: var(--font-size-xl);
+	.entry-body h2 {
+		margin: 0 0 2px;
+		font-family: inherit;
+		font-size: 18px;
 		font-weight: 700;
-		letter-spacing: var(--tracking-tight);
-		color: var(--color-brand);
+		line-height: 1.3;
 	}
 
-	.project-list-link:hover h2 {
-		text-decoration: underline;
-		text-underline-offset: 0.2em;
-	}
-
-	.project-list-meta,
-	.project-list-tags {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--spacing-sm);
-		margin-top: var(--spacing-sm);
-		font-size: var(--font-size-sm);
-		color: var(--color-muted);
-	}
-
-	.project-list-link p {
-		margin-top: var(--spacing-sm);
-		line-height: var(--leading-normal);
-		color: var(--color-text);
-	}
-
-	.project-list-tags a {
+	.entry-body h2 a {
 		color: inherit;
-		text-underline-offset: 0.2em;
-	}
-
-	.project-list-tags a:hover {
-		color: var(--color-brand);
-	}
-
-	.empty-state {
-		max-width: 52rem;
-		margin: 0 auto;
-		padding: var(--spacing-4xl) var(--spacing-lg);
-		color: var(--color-muted);
-	}
-
-	.btn {
-		display: inline-block;
-		margin-top: var(--spacing-lg);
-		padding: var(--spacing-sm) var(--spacing-lg);
-		background: var(--color-brand);
-		color: var(--color-on-brand);
 		text-decoration: none;
 	}
 
-	.btn:hover {
-		transform: translateY(-2px);
+	.entry-body h2 a:hover {
+		color: var(--color-brand);
 	}
 
-	@media (max-width: 768px) {
-		.work-header h1 {
-			font-size: var(--font-size-3xl);
+	.entry-role + .entry-role {
+		margin-top: 16px;
+	}
+
+	.entry-role .entry-subtitle {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: baseline;
+		gap: 0 20px;
+		margin: 2px 0 0;
+		color: var(--color-muted);
+		font-size: 14px;
+	}
+
+	.entry-role-title {
+		color: var(--color-muted);
+	}
+
+	.entry-role-years {
+		white-space: nowrap;
+	}
+
+	ul {
+		margin: 6px 0 0;
+		padding-left: 20px;
+	}
+
+	li + li {
+		margin-top: 6px;
+	}
+
+	li::marker {
+		color: var(--color-muted);
+	}
+
+	@media (max-width: 760px) {
+		.entry {
+			grid-template-columns: 1fr;
+			gap: 6px;
+		}
+
+		.entry-role .entry-subtitle {
+			grid-template-columns: 1fr;
 		}
 	}
 </style>

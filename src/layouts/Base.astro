@@ -1,5 +1,5 @@
 ---
-import { getMenu, getSiteSettings } from "emdash";
+import { getSiteSettings } from "emdash";
 import { EmDashHead } from "emdash/ui";
 import { createPublicPageContext } from "emdash/page";
 import { Font } from "astro:assets";
@@ -22,14 +22,16 @@ const siteDescription = settings?.tagline || "Design & Development";
 const siteLogo = (settings?.logo as any)?.url ? settings.logo as
 	{ mediaId: string; alt?: string; url: string } : null;
 
-const menu = await getMenu("primary");
 const isHomePage = Astro.url.pathname === "/";
 const isGermanHome = isHomePage && Astro.url.searchParams.get("lang") === "de";
-const navigationItems = menu?.items.filter((item) => item.url !== "/about") ?? [];
+const navigationItems = [
+	{ label: "Home", url: "/" },
+	{ label: "Work", url: "/work" },
+];
 const siteUrl = Astro.site || new URL("https://soyalejo.com");
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
 const socialImage = new URL(
-	image || "/images/jurisdata/search-performance.jpg",
+	image || "/favicon.jpg",
 	siteUrl,
 ).href;
 const personSchema = {
@@ -89,12 +91,6 @@ const pageCtx = createPublicPageContext({
 			<script is:inline type="application/ld+json" set:html={JSON.stringify(personSchema)} />
 		)}
 		<Font cssVariable="--font-app" preload />
-		<link
-			rel="alternate"
-			type="application/rss+xml"
-			title={`${siteTitle} RSS Feed`}
-			href="/rss.xml"
-		/>
 		<link rel="icon" type="image/jpeg" sizes="1024x1024" href="/favicon.jpg" />
 		<link rel="describedby" href="/llms.txt" />
 		<script is:inline>
@@ -117,43 +113,33 @@ const pageCtx = createPublicPageContext({
 			)
 		}
 		<header class:list={{ "site-header": true, "home-header": isHomePage }}>
-			{
-				isHomePage ? (
-					<div class="home-tools">
+			<nav class="nav" aria-label="Primary navigation">
+				<a href="/" class="site-title">
+					{siteLogo
+						? <img src={siteLogo.url} alt={siteLogo.alt || siteTitle} class="site-logo-img" />
+						: siteTitle
+					}
+				</a>
+				<div class="nav-right">
+					{isHomePage && (
 						<nav class="lang-toggle" aria-label="Language">
 							<a href="/" class:list={{ active: !isGermanHome }}>EN</a>
 							<span aria-hidden="true">/</span>
 							<a href="/?lang=de" class:list={{ active: isGermanHome }}>DE</a>
 						</nav>
-						<div class="home-theme-control">
-							<button type="button" class="theme-toggle" aria-label="Switch to dark theme">
-								Dark
-							</button>
-						</div>
+					)}
+					<div class="nav-links">
+						{
+							navigationItems.map((item) => (
+								<a href={item.url}>{item.label}</a>
+							))
+						}
 					</div>
-				) : (
-					<nav class="nav" aria-label="Primary navigation">
-						<a href="/" class="site-title">
-							{siteLogo
-								? <img src={siteLogo.url} alt={siteLogo.alt || siteTitle} class="site-logo-img" />
-								: siteTitle
-							}
-						</a>
-						<div class="nav-links">
-							{
-								navigationItems.map((item) => (
-									<a href={item.url} target={item.target}>
-										{item.label}
-									</a>
-								))
-							}
-						</div>
-						<button type="button" class="theme-toggle" aria-label="Switch to dark theme">
-							Dark
-						</button>
-					</nav>
-				)
-			}
+					<button type="button" class="theme-toggle" aria-label="Switch to dark theme">
+						Dark
+					</button>
+				</div>
+			</nav>
 		</header>
 
 		<main id="main-content">
@@ -174,10 +160,8 @@ const pageCtx = createPublicPageContext({
 					</p>
 				</div>
 				<nav class="footer-links" aria-label="Footer navigation">
-					<a href="/work">Case studies</a>
-					<a href="/about">About</a>
-					<a href="/contact">Contact</a>
-					<a href="/privacy">Privacy</a>
+					<a href="/work">Work</a>
+					<a href="mailto:faramirezs@gmail.com">Email</a>
 					<a href="https://github.com/faramirezs" target="_blank" rel="noopener noreferrer">
 						GitHub
 					</a>
@@ -431,14 +415,10 @@ const pageCtx = createPublicPageContext({
 				border-bottom: 0;
 			}
 
-			.paper-shell .home-theme-control {
+			.nav-right {
 				display: flex;
-				justify-content: flex-end;
-			}
-			.home-tools {
-				display: flex;
-				justify-content: space-between;
 				align-items: center;
+				gap: var(--spacing-lg);
 			}
 
 			.lang-toggle {
@@ -467,8 +447,9 @@ const pageCtx = createPublicPageContext({
 			}
 
 			.paper-shell .nav {
-				display: grid;
-				grid-template-columns: 1fr auto 1fr;
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
 			}
 
 			.paper-shell .site-title {
@@ -478,14 +459,11 @@ const pageCtx = createPublicPageContext({
 			}
 
 			.paper-shell .nav-links {
-				grid-column: 2;
 				gap: var(--spacing-lg);
 				font-weight: 600;
 			}
 
 			.paper-shell .theme-toggle {
-				grid-column: 3;
-				justify-self: end;
 				border: 0;
 				background: transparent;
 				color: var(--color-muted);
@@ -532,16 +510,9 @@ const pageCtx = createPublicPageContext({
 					justify-content: center;
 				}
 
-				.paper-shell .nav {
-					display: flex;
-				}
-
-				.paper-shell .nav-links {
-					grid-column: auto;
-				}
-
-				.paper-shell .theme-toggle {
-					grid-column: auto;
+				.nav-right {
+					flex-wrap: wrap;
+					justify-content: center;
 				}
 
 				h1 {

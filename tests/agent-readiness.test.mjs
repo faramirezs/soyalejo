@@ -45,7 +45,7 @@ function hasVaryAccept(response) {
 		.some((value) => value.trim().toLowerCase() === "accept");
 }
 
-test("homepage serves structured HTML with identity metadata", async () => {
+test("homepage serves the short identity page", async () => {
 	const response = await fetchPage("/");
 	const html = await response.text();
 
@@ -53,11 +53,13 @@ test("homepage serves structured HTML with identity metadata", async () => {
 	assert.match(response.headers.get("content-type") || "", /^text\/html/);
 	assert.ok(hasVaryAccept(response));
 	assert.equal((html.match(/<h1\b/gi) || []).length, 1);
-	assert.match(html, /<h2[^>]*>Current work<\/h2>/);
-	assert.ok(plainText(html).length > 500);
+	assert.match(html, /Automation &amp; Integrations Engineer/);
+	assert.match(html, /href="\/work"/);
+	assert.doesNotMatch(html, /href="\/work\//);
+	assert.doesNotMatch(html, /Case Stud/i);
+	assert.ok(plainText(html).length > 300);
 	assert.match(html, /<link rel="canonical" href="https:\/\/soyalejo\.com\/">/);
 	assert.match(html, /<meta property="og:type" content="website">/);
-	assert.match(html, /<meta property="og:image" content="https:\/\/soyalejo\.com\/images\//);
 
 	const schemas = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(
 		([, value]) => JSON.parse(value),
@@ -72,6 +74,23 @@ test("homepage serves structured HTML with identity metadata", async () => {
 		addressLocality: "Berlin",
 		addressCountry: "DE",
 	});
+});
+
+test("German home page keeps the language toggle", async () => {
+	const response = await fetchPage("/?lang=de");
+	const html = await response.text();
+
+	assert.equal(response.status, 200);
+	assert.match(html, /<html lang="de"[^>]*>/);
+	assert.match(html, /Hi, ich bin/);
+	assert.match(html, /href="\/\?lang=de"/);
+	assert.match(html, /Ich baue Systeme, die Reibung aus dem Weg räumen/);
+
+	const markdown = await fetchPage("/?lang=de", "text/markdown");
+	const body = await markdown.text();
+	assert.equal(markdown.status, 200);
+	assert.match(body, /^# Alejandro Ramírez/m);
+	assert.match(body, /Ich arbeite bei Ko Kitchen/);
 });
 
 test("homepage negotiates Markdown and honors specific exclusions", async () => {
@@ -95,63 +114,49 @@ test("HTML documents reject unsupported negotiated representations", async () =>
 	assert.equal(await response.text(), "Not Acceptable\n");
 });
 
-test("missing static and dynamic routes are real 404 responses", async () => {
-	const missingHtml = await fetchPage("/not-a-real-page");
-	assert.equal(missingHtml.status, 404);
-	assert.match(await missingHtml.text(), /Page not found/);
+test("removed pages and case studies are real 404 responses", async () => {
+	for (const path of ["/about", "/contact", "/privacy", "/work/sumup-lexware-fail-closed"]) {
+		const response = await fetchPage(path);
+		assert.equal(response.status, 404, path);
+		assert.match(await response.text(), /Page not found/, path);
 
-	const missingMarkdown = await fetchPage("/not-a-real-page", "text/markdown");
-	assert.equal(missingMarkdown.status, 404);
-	assert.equal(missingMarkdown.headers.get("content-type"), "text/markdown; charset=utf-8");
-	assert.match(
-		await missingMarkdown.text(),
-		/\[Home\].*\[Technical tutorials\].*\[About\].*\[Contact\].*\[Agent guide\]/s,
-	);
-
-	const missingProject = await fetchPage("/work/not-a-real-case-study");
-	assert.equal(missingProject.status, 404);
-});
-
-test("trust pages provide substantial HTML and Markdown representations", async () => {
-	for (const path of ["/about", "/contact", "/privacy"]) {
-		const htmlResponse = await fetchPage(path);
-		const html = await htmlResponse.text();
-		assert.equal(htmlResponse.status, 200, path);
-		assert.ok(hasVaryAccept(htmlResponse), path);
-		assert.ok(plainText(html).length > 500, path);
-
-		const markdownResponse = await fetchPage(path, "text/markdown");
-		assert.equal(markdownResponse.status, 200, path);
-		assert.equal(markdownResponse.headers.get("content-type"), "text/markdown; charset=utf-8", path);
-		assert.ok(hasVaryAccept(markdownResponse), path);
-		assert.match(await markdownResponse.text(), /^# /m, path);
+		const markdown = await fetchPage(path, "text/markdown");
+		assert.equal(markdown.status, 404, path);
+		assert.equal(markdown.headers.get("content-type"), "text/markdown; charset=utf-8", path);
+		assert.match(await markdown.text(), /\[Home\].*\[Work\].*\[Agent guide\]/s, path);
 	}
 });
 
-test("work index and a published project provide Markdown", async () => {
-	const workResponse = await fetchPage("/work", "text/markdown");
-	const workMarkdown = await workResponse.text();
-	assert.equal(workResponse.status, 200);
-	assert.equal(workResponse.headers.get("content-type"), "text/markdown; charset=utf-8");
-	assert.match(workMarkdown, /^# Technical tutorials and case studies/m);
+test("work page renders the career timeline and Markdown", async () => {
+	const response = await fetchPage("/work");
+	const html = await response.text();
 
-	const projectMatch = workMarkdown.match(/\]\(https:\/\/soyalejo\.com\/work\/([^)]+)\)/);
-	assert.ok(projectMatch, "work index exposes a published project URL");
-	const projectResponse = await fetchPage(`/work/${projectMatch[1]}`, "text/markdown");
-	assert.equal(projectResponse.status, 200);
-	assert.equal(projectResponse.headers.get("content-type"), "text/markdown; charset=utf-8");
-	assert.match(await projectResponse.text(), /^# .+/m);
+	assert.equal(response.status, 200);
+	assert.ok(hasVaryAccept(response));
+	assert.match(html, /<h1[^>]*>Work<\/h1>/);
+	assert.match(html, /class="entry-sections"/);
+	assert.match(html, /class="entry-meta"/);
+	assert.match(html, /Ko Kitchen/);
+	assert.match(html, /JurisDATA/);
+	assert.match(html, /42 Berlin/);
+	assert.match(html, /20XX/);
+	assert.doesNotMatch(html, /Case Stud/i);
+
+	const markdown = await fetchPage("/work", "text/markdown");
+	const body = await markdown.text();
+	assert.equal(markdown.status, 200);
+	assert.equal(markdown.headers.get("content-type"), "text/markdown; charset=utf-8");
+	assert.match(body, /^# Work/m);
+	assert.match(body, /## \[JurisDATA\]\(https:\/\/jurisdata\.me\)/);
+	assert.match(body, /Automation & Integrations Engineer/);
 });
 
-test("llms.txt is a structured root agent guide", async () => {
+test("llms.txt describes only home and work", async () => {
 	const response = await fetchPage("/llms.txt");
 	const body = await response.text();
 
 	assert.equal(response.status, 200);
-	assert.match(body, /## When to use this site/);
-	assert.match(body, /Use this site when/i);
-	assert.match(body, /Use this site when/i);
 	assert.match(body, /\[Home\]\(https:\/\/soyalejo\.com\/\)/);
-	assert.match(body, /\[About\]\(https:\/\/soyalejo\.com\/about\)/);
-	assert.match(body, /\[Technical tutorials\]\(https:\/\/soyalejo\.com\/work\)/);
+	assert.match(body, /\[Work\]\(https:\/\/soyalejo\.com\/work\)/);
+	assert.doesNotMatch(body, /\[About\]|\[Contact\]|\[Privacy\]|\[Technical tutorials\]|RSS feed/);
 });

@@ -2,248 +2,129 @@
 import Base from "../layouts/Base.astro";
 import { markdownResponse } from "../lib/markdown";
 
-const markdown = `# Alejandro Ramírez
+const isGerman = Astro.url.searchParams.get("lang") === "de";
 
-Automation and Integrations Engineer based in Berlin. I turn repeated manual operations and fragile toolchains into reliable, traceable systems.
+const markdownEn = `# Alejandro Ramírez
 
-I build API integrations, workflow automation, document processing, accounting systems, data pipelines, internal tools, and backend services. My day-to-day toolkit includes n8n, Make, Python, SQL, Docker, APIs, and Unix systems.
+Automation and Integrations Engineer based in Berlin.
 
-## Selected technical tutorials
+I build systems that take friction out.
 
-- [Fail-closed SumUp to Lexware accounting](https://soyalejo.com/work/sumup-lexware-fail-closed): Reconcile a business day before creating financial records.
-- [Idempotent supplier PDF ingestion](https://soyalejo.com/work/hamberger-invoices-lexware): Parse German supplier invoices, preserve tax buckets, and attach source evidence.
-- [Payout evidence attachment](https://soyalejo.com/work/payout-evidence-attachments): Match a payout PDF to the correct voucher without hiding ambiguity.
-- [Public-record intake](https://soyalejo.com/work/jurisdata-ticket-intake): Retrieve structured public data, route approved guidance, and keep retries duplicate-safe.
-- [hamberger-dl](https://soyalejo.com/work/hamberger-dl): An open-source CLI for supplier invoice retrieval with OIDC, filters, ZIP export, and safe re-runs.
+I work at Ko Kitchen, where I own accounting and document automations. Before that, I co-founded JurisDATA, where an automated intake and guidance workflow helped more than 50,000 people. At 42 Berlin, I studied C, C++, Unix, networking, concurrency, and systems programming.
 
-## Background
+I am at my best when a process is unclear, repetitive, or fragile. I find what is breaking, take ownership of the integration, and ship something people can rely on.
 
-At Ko Kitchen, I build accounting, invoice, and operations automation. Before that, I co-founded JurisDATA, where an automated intake and guidance workflow helped more than 50,000 people. At 42 Berlin, I studied C, C++, Unix, networking, concurrency, and systems programming.
+[See my work](https://soyalejo.com/work)
 
-## Contact
-
-For Automation and Integrations Engineer, Business Systems Engineer, Internal Tools Engineer, or Backend and Integrations Engineer roles, email [faramirezs@gmail.com](mailto:faramirezs@gmail.com). See [GitHub](https://github.com/faramirezs) and [LinkedIn](https://www.linkedin.com/in/alejandro-ramirez-automation/).
+Find me on [GitHub](https://github.com/faramirezs), [LinkedIn](https://www.linkedin.com/in/alejandro-ramirez-automation/), or [email](mailto:faramirezs@gmail.com).
 `;
 
-const markdownPage = Astro.locals.prefersMarkdown ? markdownResponse(markdown) : null;
+const markdownDe = `# Alejandro Ramírez
+
+Automation- & Integrations-Engineer aus Berlin.
+
+Ich baue Systeme, die Reibung aus dem Weg räumen.
+
+Ich arbeite bei Ko Kitchen, wo ich Buchhaltungs- und Dokumentautomatisierungen verantworte. Davor habe ich JurisDATA mitgegründet, wo ein automatisierter Intake- und Beratungs-Workflow mehr als 50.000 Menschen geholfen hat. An der 42 Berlin habe ich C, C++, Unix, Netzwerke, Nebenläufigkeit und Systemprogrammierung studiert.
+
+Ich bin am besten, wenn ein Prozess unklar, repetitiv oder fragil ist. Ich finde heraus, was bricht, übernehme die Verantwortung für die Integration und liefere etwas, auf das man sich verlassen kann.
+
+[Meine Arbeit](https://soyalejo.com/work)
+
+Du findest mich auf [GitHub](https://github.com/faramirezs), [LinkedIn](https://www.linkedin.com/in/alejandro-ramirez-automation/) oder per [E-Mail](mailto:faramirezs@gmail.com).
+`;
+
+const markdownPage = Astro.locals.prefersMarkdown
+	? markdownResponse(isGerman ? markdownDe : markdownEn)
+	: null;
 if (markdownPage) return markdownPage;
-const isGerman = Astro.url.searchParams.get("lang") === "de";
 ---
 
 <Base>
 	<article class="narrative">
-		{isGerman && (
-			<h1>
-				Hi, ich bin{" "}
-				<img
-					class="avatar"
-					src="/favicon.jpg"
-					alt=""
-					width="1024"
-					height="1024"
-				/>{" "}
-				<strong>Alejandro Ramírez</strong>,{" "}
-				<strong>Automation- &amp; Integrations-Engineer</strong> aus Berlin.
-			</h1>
+		{isGerman ? (
+			<>
+				<h1>
+					Hi, ich bin{" "}
+					<img
+						class="avatar"
+						src="/favicon.jpg"
+						alt=""
+						width="1024"
+						height="1024"
+					/>{" "}
+					<strong>Alejandro Ramírez</strong>,{" "}
+					<strong>Automation- &amp; Integrations-Engineer</strong> aus Berlin.
+				</h1>
 
-			<p>Ich baue Systeme, die Reibung aus dem Weg räumen.</p>
+				<p>Ich baue Systeme, die Reibung aus dem Weg räumen.</p>
 
-			<p>
-				Ich liebe es, sich wiederholende Arbeit, manuelle Koordination und fragile
-				Prozesse in Automatisierungen zu verwandeln, auf die man sich wirklich verlassen
-				kann.
-			</p>
+				<p>
+					Ich arbeite bei <strong>Ko Kitchen</strong>, wo ich Buchhaltungs- und
+					Dokumentautomatisierungen verantworte. Davor habe ich{" "}
+					<strong>JurisDATA</strong> mitgegründet, wo ein automatisierter Intake- und
+					Beratungs-Workflow mehr als <strong>50.000 Menschen</strong> geholfen hat. An der{" "}
+					<strong>42 Berlin</strong> habe ich C, C++, Unix, Netzwerke, Nebenläufigkeit und
+					Systemprogrammierung studiert.
+				</p>
 
-			<h2>Aktuelle Arbeit</h2>
+				<p>
+					Ich bin am besten, wenn ein Prozess unklar, repetitiv oder fragil ist. Ich finde
+					heraus, was bricht, übernehme die Verantwortung für die Integration und liefere
+					etwas, auf das man sich verlassen kann.
+				</p>
 
-			<p>
-				Derzeit arbeite ich bei <strong>Ko Kitchen</strong>, wo ich mehrere Buchhaltungs-
-				und Dokumentautomatisierungen verantworte.
-			</p>
+				<p>
+					<a class="work-link" href="/work">Meine Arbeit →</a>
+				</p>
 
-			<p>
-				Ich habe einen{" "}
-				<a href="https://soyalejo.com/work/sumup-lexware-fail-closed">
-					Verkaufsbuchhaltungs-Workflow
-				</a>{" "}
-				gebaut, der Daten von SumUp nach Lexware überträgt und alles Unklare zur Prüfung
-				markiert.
-			</p>
+				<p class="contact">
+					Du findest mich auf <a href="https://github.com/faramirezs">GitHub</a>,{" "}
+					<a href="https://www.linkedin.com/in/alejandro-ramirez-automation/">LinkedIn</a> oder
+					per <a href="mailto:faramirezs@gmail.com">E-Mail</a>.
+				</p>
+			</>
+		) : (
+			<>
+				<h1>
+					Hi, I’m{" "}
+					<img
+						class="avatar"
+						src="/favicon.jpg"
+						alt=""
+						width="1024"
+						height="1024"
+					/>{" "}
+					<strong>Alejandro Ramírez</strong>, an{" "}
+					<strong>Automation &amp; Integrations Engineer</strong> based in Berlin.
+				</h1>
 
-			<p>
-				Außerdem habe ich eine{" "}
-				<a href="https://soyalejo.com/work/hamberger-invoices-lexware">
-					Lieferantenrechnungs-Pipeline
-				</a>{" "}
-				entwickelt, die PDFs ohne Duplikate in Buchhaltungsdatensätze verwandelt.
-			</p>
+				<p>I build systems that take friction out.</p>
 
-			<p>
-				Ich habe einen{" "}
-				<a href="https://soyalejo.com/work/payout-evidence-attachments">
-					Dokument-Workflow
-				</a>{" "}
-				gebaut, der automatisch die richtigen Belege an jeden Buchungsvorgang anhängt.
-			</p>
+				<p>
+					I work at <strong>Ko Kitchen</strong>, where I own accounting and document
+					automations. Before that, I co-founded <strong>JurisDATA</strong>, where an
+					automated intake and guidance workflow helped more than{" "}
+					<strong>50,000 people</strong>. At <strong>42 Berlin</strong>, I studied C, C++,
+					Unix, networking, concurrency, and systems programming.
+				</p>
 
-			<h2>Frühere Arbeit</h2>
+				<p>
+					I’m at my best when a process is unclear, repetitive, or fragile. I find what is
+					breaking, take ownership of the integration, and ship something people can rely
+					on.
+				</p>
 
-			<p>
-				Davor habe ich <strong>JurisDATA</strong> mitgegründet, wo ich eine automatisierte
-				Intake- und Beratungsplattform gebaut habe, die einen komplizierten Rechtsprozess
-				leichter navigierbar machte. Sie hat mehr als <strong>50.000 Menschen</strong>{" "}
-				geholfen. Die{" "}
-				<a href="https://soyalejo.com/work/jurisdata-ticket-intake">öffentliche Case Study</a>{" "}
-				erklärt die Architektur dahinter.
-			</p>
+				<p>
+					<a class="work-link" href="/work">See my work →</a>
+				</p>
 
-			<h2>Open-Source-Arbeit</h2>
-
-			<p>
-				Ich baue außerdem gerne Werkzeuge, die andere nutzen können.{" "}
-				<a href="https://github.com/faramirezs/hamberger-dl">hamberger-dl</a>{" "}ist ein
-				Kommandozeilen-Tool zum Herunterladen und Organisieren von Lieferantendokumenten –
-				mit sicherem Login, Filtern, ZIP-Exporten und sicheren Wiederholungsläufen.
-			</p>
-
-			<p>
-				Im Open-Source-Bereich habe ich einen Rust-Worker für Streaming-Antworten von
-				LLM-Anbietern zu iii beigetragen. Die Arbeit wurde{" "}
-				<a href="https://github.com/iii-hq/workers/pull/690">
-					reviewed, freigegeben und gemerged
-				</a>.
-			</p>
-
-			<h2>Technische Grundlagen</h2>
-
-			<p>
-				Zu meinem täglichen Werkzeugkasten gehören n8n, Make, Python, APIs, SQL, Docker,
-				Datenpipelines und Backend-Systeme. Aber meine Grundlage geht tiefer als Low-Code.
-			</p>
-
-			<p>
-				An der <strong>42 Berlin</strong>, einer intensiven Peer-to-Peer-Schule, die für
-				ihren anspruchsvollen, Low-Level-orientierten Ansatz bekannt ist, habe ich C, C++,
-				Unix, Netzwerke, Nebenläufigkeit und Systemprogrammierung studiert. Diese
-				Ingenieursmentalität hilft mir, mich schnell anzupassen, über den gesamten Stack zu
-				arbeiten und in jeden Teil eines Systems einzusteigen, der Aufmerksamkeit braucht.
-			</p>
-
-			<h2>Wie ich arbeite</h2>
-
-			<p>
-				Ich bin am besten, wenn ein Prozess unklar, sich wiederholend oder fragil ist. Ich
-				finde heraus, was bricht, übernehme die Verantwortung für die Integration und
-				liefere etwas, auf das man sich verlassen kann.
-			</p>
-
-			<p class="contact">
-				Du findest mich auf{" "}<a href="https://github.com/faramirezs">GitHub</a>{" "}und{" "}
-				<a href="https://www.linkedin.com/in/alejandro-ramirez-automation/">LinkedIn</a>.
-			</p>
-		)}
-		{!isGerman && (
-		<h1>
-			Hi, I’m{" "}
-			<img
-				class="avatar"
-				src="/favicon.jpg"
-				alt=""
-				width="1024"
-				height="1024"
-			/>{" "}
-			<strong>Alejandro Ramírez</strong>, an{" "}
-			<strong>Automation &amp; Integrations Engineer</strong> based in Berlin.
-		</h1>
-
-		<p>I build systems that take friction out.</p>
-
-		<p>
-			I love turning repetitive work, manual coordination, and fragile processes into
-			automations people can actually rely on.
-		</p>
-
-		<h2>Current work</h2>
-
-		<p>
-			Currently, I work at <strong>Ko Kitchen</strong>, where I own several accounting and
-			document automations.
-		</p>
-
-		<p>
-			I built a{" "}
-			<a href="https://soyalejo.com/work/sumup-lexware-fail-closed">
-				sales-accounting workflow
-			</a>{" "}
-			that transfers data from SumUp to Lexware and flags anything uncertain for review.
-		</p>
-
-		<p>
-			I also created a{" "}
-			<a href="https://soyalejo.com/work/hamberger-invoices-lexware">
-				supplier-invoice pipeline
-			</a>{" "}
-			that turns PDFs into accounting records without duplicates.
-		</p>
-
-		<p>
-			I built a{" "}
-			<a href="https://soyalejo.com/work/payout-evidence-attachments">document workflow</a>{" "}
-			that automatically attaches the correct supporting documents to each voucher.
-		</p>
-
-		<h2>Earlier work</h2>
-
-		<p>
-			Before that, I co-founded <strong>JurisDATA</strong>, where I built an automated intake
-			and guidance platform that made a complicated legal process easier to navigate. It
-			helped more than <strong>50,000 people</strong>. The{" "}
-			<a href="https://soyalejo.com/work/jurisdata-ticket-intake">public case study</a>{" "}
-			explains the architecture behind it.
-		</p>
-
-		<h2>Open-source work</h2>
-
-		<p>
-			I also enjoy building tools that other people can use.{" "}
-			<a href="https://github.com/faramirezs/hamberger-dl">hamberger-dl</a>{" "}is a
-			command-line tool for downloading and organizing supplier documents, with secure
-			login, filters, ZIP exports, and safe re-runs.
-		</p>
-
-		<p>
-			In open source, I contributed a Rust worker for streaming responses from LLM providers
-			to iii. The work was{" "}
-			<a href="https://github.com/iii-hq/workers/pull/690">
-				reviewed, approved, and merged
-			</a>.
-		</p>
-
-		<h2>Technical foundations</h2>
-
-		<p>
-			My day-to-day toolkit includes n8n, Make, Python, APIs, SQL, Docker, data pipelines,
-			and backend systems. But my foundation goes deeper than low-code.
-		</p>
-
-		<p>
-			At <strong>42 Berlin</strong>, an intensive peer-to-peer school known for its
-			demanding, low-level approach, I studied C, C++, Unix, networking, concurrency, and
-			systems programming. That engineering mindset helps me adapt quickly, work across the
-			stack, and step into whichever part of a system needs attention.
-		</p>
-
-		<h2>How I work</h2>
-
-		<p>
-			I’m at my best when a process is unclear, repetitive, or fragile. I find what is
-			breaking, take ownership of the integration, and ship something people can rely on.
-		</p>
-
-		<p class="contact">
-			Find me on{" "}<a href="https://github.com/faramirezs">GitHub</a>{" "}and{" "}
-			<a href="https://www.linkedin.com/in/alejandro-ramirez-automation/">LinkedIn</a>.
-		</p>
+				<p class="contact">
+					Find me on <a href="https://github.com/faramirezs">GitHub</a>,{" "}
+					<a href="https://www.linkedin.com/in/alejandro-ramirez-automation/">LinkedIn</a>, or{" "}
+					<a href="mailto:faramirezs@gmail.com">email</a>.
+				</p>
+			</>
 		)}
 	</article>
 </Base>
@@ -265,6 +146,7 @@ const isGerman = Astro.url.searchParams.get("lang") === "de";
 		letter-spacing: normal;
 		line-height: inherit;
 	}
+
 	.avatar {
 		display: inline-block;
 		width: 1.5em;
@@ -273,15 +155,6 @@ const isGerman = Astro.url.searchParams.get("lang") === "de";
 		object-fit: cover;
 		vertical-align: -0.35em;
 		margin-right: 0.1em;
-	}
-
-	h2 {
-		margin: var(--spacing-2xl) 0 var(--spacing-md);
-		font: inherit;
-		font-size: 0.9em;
-		font-weight: 700;
-		letter-spacing: 0.02em;
-		text-transform: uppercase;
 	}
 
 	p {
@@ -298,6 +171,10 @@ const isGerman = Astro.url.searchParams.get("lang") === "de";
 		text-decoration-color: currentColor;
 	}
 
+	.work-link {
+		font-weight: 700;
+	}
+
 	.contact {
 		margin-top: var(--spacing-2xl);
 		color: var(--color-muted);
@@ -309,6 +186,5 @@ const isGerman = Astro.url.searchParams.get("lang") === "de";
 		.narrative {
 			padding: var(--spacing-2xl) var(--spacing-lg) var(--spacing-3xl);
 		}
-
 	}
 </style>
