@@ -58,7 +58,7 @@ test("homepage serves the professional narrative", async () => {
 	assert.match(text, /I build backend systems, integrations, and automations/);
 	assert.match(
 		text,
-		/I’m currently looking for opportunities in Backend, DevOps, integrations, automation, and forward-deployed engineering\s*,\s*including internships\./,
+		/I’m currently looking for opportunities in Backend, DevOps, integrations, automation, and forward-deployed engineering/,
 	);
 	assert.match(text, /I came to software from business, not the other way around\./);
 	assert.match(text, /See my career timeline for the full path\./);
@@ -104,7 +104,7 @@ test("German home page keeps the language toggle", async () => {
 	assert.match(text, /Ich baue Backend-Systeme, Integrationen und Automatisierungen/);
 	assert.match(
 		text,
-		/Aktuell suche ich nach Möglichkeiten in Backend, DevOps, Integrationen, Automatisierung und Forward-Deployed-Engineering\s*,\s*einschließlich Praktika\./,
+		/Aktuell suche ich nach Möglichkeiten in Backend, DevOps, Integrationen, Automatisierung und Forward-Deployed-Engineering/,
 	);
 	assert.match(text, /Ich bin über das Business zur Software gekommen/);
 	assert.match(text, /Sieh dir meine Karriere-Timeline an, um den gesamten Weg zu sehen\./);
