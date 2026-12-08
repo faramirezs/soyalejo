@@ -1,6 +1,6 @@
 # Alejandro Ramírez: portfolio
 
-A personal portfolio for an Automation & Integrations Engineer in Berlin.
+A personal portfolio for a software engineer in Berlin. Backend services, automation, and infrastructure. Ex-founder. 42 Berlin.
 
 ## Pages
 

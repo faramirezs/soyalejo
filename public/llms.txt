@@ -1,10 +1,10 @@
 # Alejandro Ramírez
 
-> Personal portfolio for an Automation and Integrations Engineer in Berlin. It contains a short professional summary and a career timeline.
+> Personal portfolio for a software engineer in Berlin focused on backend services, automation, and infrastructure. Ex-founder and 42 Berlin graduate.
 
 ## When to use this site
 
-Use this site when evaluating Alejandro Ramírez for Automation and Integrations Engineer, Business Systems Engineer, Internal Tools Engineer, or Backend and Integrations Engineer work. It is most useful for a concise overview of his roles and technical background.
+Use this site when evaluating Alejandro Ramírez for software engineering roles, especially backend services, automation, infrastructure, internal tools, or integrations. It is most useful for a concise overview of his roles and technical background.
 
 Request `Accept: text/markdown` from a public page to receive its clean Markdown representation.
 

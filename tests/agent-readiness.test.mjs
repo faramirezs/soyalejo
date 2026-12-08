@@ -53,7 +53,12 @@ test("homepage serves the short identity page", async () => {
 	assert.match(response.headers.get("content-type") || "", /^text\/html/);
 	assert.ok(hasVaryAccept(response));
 	assert.equal((html.match(/<h1\b/gi) || []).length, 1);
-	assert.match(html, /Automation &amp; Integrations Engineer/);
+	assert.match(html, /<strong[^>]*>software engineer<\/strong> in Berlin/);
+	assert.match(
+		html,
+		/Backend services, automation, and infrastructure\. Ex-founder\. 42 Berlin\./,
+	);
+	assert.doesNotMatch(html, /Automation &amp; Integrations Engineer/);
 	assert.match(html, /href="\/work"/);
 	assert.doesNotMatch(html, /href="\/work\//);
 	assert.doesNotMatch(html, /Case Stud/i);
@@ -65,7 +70,9 @@ test("homepage serves the short identity page", async () => {
 		([, value]) => JSON.parse(value),
 	);
 	const person = schemas.find((schema) => schema["@type"] === "Person");
-	assert.deepEqual(person?.name, "Alejandro Ramírez");
+	assert.equal(person?.name, "Alejandro Ramírez");
+	assert.equal(person?.jobTitle, "Software Engineer");
+	assert.match(person?.description, /backend services, automation, and infrastructure/i);
 	assert.equal(person?.url, "https://soyalejo.com/");
 	assert.ok(Array.isArray(person?.sameAs) && person.sameAs.length >= 2);
 	assert.equal(person?.contactPoint?.email, "faramirezs@gmail.com");
@@ -83,8 +90,9 @@ test("German home page keeps the language toggle", async () => {
 	assert.equal(response.status, 200);
 	assert.match(html, /<html lang="de"[^>]*>/);
 	assert.match(html, /Hi, ich bin/);
+	assert.match(html, /<strong[^>]*>Softwareentwickler<\/strong> in Berlin/);
 	assert.match(html, /href="\/\?lang=de"/);
-	assert.match(html, /Ich baue Systeme, die Reibung aus dem Weg räumen/);
+	assert.match(html, /Backend-Services, Automatisierung und Infrastruktur\. Ex-Gründer\. 42 Berlin\./);
 
 	const markdown = await fetchPage("/?lang=de", "text/markdown");
 	const body = await markdown.text();
@@ -186,5 +194,7 @@ test("llms.txt describes only home and work", async () => {
 	assert.equal(response.status, 200);
 	assert.match(body, /\[Home\]\(https:\/\/soyalejo\.com\/\)/);
 	assert.match(body, /\[Work\]\(https:\/\/soyalejo\.com\/work\)/);
+	assert.match(body, /software engineer in Berlin/);
+	assert.doesNotMatch(body, /Automation and Integrations Engineer/);
 	assert.doesNotMatch(body, /\[About\]|\[Contact\]|\[Privacy\]|\[Technical tutorials\]|RSS feed/);
 });

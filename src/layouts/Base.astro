@@ -18,7 +18,9 @@ const { title, description, image, type = "website", variant = "paper" } = Astro
 const settings = await getSiteSettings();
 const siteTitle = settings?.title || "Studio";
 const fullTitle = title ? `${title} — ${siteTitle}` : siteTitle;
-const siteDescription = settings?.tagline || "Design & Development";
+const siteDescription =
+	settings?.tagline ||
+	"Software engineer in Berlin. Backend services, automation, and infrastructure. Ex-founder. 42 Berlin.";
 const siteLogo = (settings?.logo as any)?.url ? settings.logo as
 	{ mediaId: string; alt?: string; url: string } : null;
 
@@ -40,8 +42,8 @@ const personSchema = {
 	name: "Alejandro Ramírez",
 	url: "https://soyalejo.com/",
 	description:
-		"Automation and Integrations Engineer who builds reliable, traceable systems for operations, accounting, documents, and data.",
-	jobTitle: "Automation & Integrations Engineer",
+		"Software engineer in Berlin working on backend services, automation, and infrastructure. Ex-founder and 42 Berlin graduate.",
+	jobTitle: "Software Engineer",
 	email: "mailto:faramirezs@gmail.com",
 	address: {
 		"@type": "PostalAddress",
@@ -58,11 +60,12 @@ const personSchema = {
 		"https://www.linkedin.com/in/alejandro-ramirez-automation/",
 	],
 	knowsAbout: [
+		"Backend services",
+		"Infrastructure",
 		"API integrations",
 		"Workflow automation",
 		"Accounting systems",
 		"Document processing",
-		"Backend systems",
 	],
 };
 

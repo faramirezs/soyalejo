@@ -2,13 +2,13 @@
   "$schema": "https://emdashcms.com/seed.schema.json",
   "version": "1",
   "meta": {
-    "name": "Alejandro Ramírez — Automation & Integrations",
-    "description": "Case studies in automation, integrations, accounting systems, and open source.",
+    "name": "Alejandro Ramírez — Software Engineer",
+    "description": "Software engineer in Berlin. Backend services, automation, and infrastructure. Ex-founder. 42 Berlin.",
     "author": "Alejandro Ramírez"
   },
   "settings": {
     "title": "Alejandro Ramírez",
-    "tagline": "Automation & Integrations Engineer"
+    "tagline": "Software engineer in Berlin. Backend services, automation, and infrastructure. Ex-founder. 42 Berlin."
   },
   "collections": [
     {
@@ -108,7 +108,7 @@
       "terms": [
         {
           "slug": "automation-integrations",
-          "label": "Automation & Integrations"
+          "label": "Backend & Automation"
         },
         {
           "slug": "accounting-systems",

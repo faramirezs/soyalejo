@@ -155,7 +155,7 @@ if (markdownPage) return markdownPage;
 
 <Base
 	title="Work"
-	description="Work timeline for Alejandro Ramírez, Automation and Integrations Engineer."
+	description="Work timeline for Alejandro Ramírez, a software engineer in Berlin."
 >
 	<div class="work-page">
 		<header class="page-header">
@@ -198,13 +198,12 @@ if (markdownPage) return markdownPage;
 
 <style>
 	/* Timeline layout mirrors sourabhbajaj.com/work: date rail, 22px gap,
-	   28px between entries, 22px above each entry. The rail is 150px because
-	   "Jan 2019 – Aug 2024" does not fit the reference's 132px at 14px. */
+	   28px between entries, 22px above each entry. The rail is 170px so the
+	   monospace date ranges stay on one line. */
 	.work-page {
 		width: min(720px, 100% - 32px);
 		margin: 0 auto;
 		padding: 48px 0 72px;
-		font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
 		font-size: 16px;
 		line-height: 1.65;
 	}
@@ -215,7 +214,6 @@ if (markdownPage) return markdownPage;
 
 	h1 {
 		margin: 0;
-		font-family: Georgia, "Times New Roman", serif;
 		font-size: clamp(26px, 3.6vw, 30px);
 		font-weight: 400;
 		line-height: 1.1;
@@ -228,7 +226,7 @@ if (markdownPage) return markdownPage;
 
 	.entry {
 		display: grid;
-		grid-template-columns: 150px minmax(0, 1fr);
+		grid-template-columns: 170px minmax(0, 1fr);
 		gap: 22px;
 		padding-top: 22px;
 		border-top: 1px solid var(--color-border);
