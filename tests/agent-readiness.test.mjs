@@ -45,7 +45,7 @@ function hasVaryAccept(response) {
 		.some((value) => value.trim().toLowerCase() === "accept");
 }
 
-test("homepage serves the short identity page", async () => {
+test("homepage serves the professional narrative", async () => {
 	const response = await fetchPage("/");
 	const html = await response.text();
 
@@ -53,16 +53,24 @@ test("homepage serves the short identity page", async () => {
 	assert.match(response.headers.get("content-type") || "", /^text\/html/);
 	assert.ok(hasVaryAccept(response));
 	assert.equal((html.match(/<h1\b/gi) || []).length, 1);
+	const text = plainText(html);
 	assert.match(html, /<strong[^>]*>software engineer<\/strong> in Berlin/);
+	assert.match(text, /I build backend systems, integrations, and automations/);
+	assert.match(
+		text,
+		/I’m currently looking for opportunities in Backend, DevOps, integrations, automation, and forward-deployed engineering\s*,\s*including internships\./,
+	);
+	assert.match(text, /I came to software from business, not the other way around\./);
+	assert.match(text, /See my career timeline for the full path\./);
 	assert.match(
 		html,
-		/Backend services, automation, and infrastructure\. Ex-founder\. 42 Berlin\./,
+		/<meta name="description" content="Software engineer in Berlin\. Backend services, automation, and infrastructure\. Ex-founder\. 42 Berlin\.">/,
 	);
 	assert.doesNotMatch(html, /Automation &amp; Integrations Engineer/);
 	assert.match(html, /href="\/work"/);
 	assert.doesNotMatch(html, /href="\/work\//);
 	assert.doesNotMatch(html, /Case Stud/i);
-	assert.ok(plainText(html).length > 300);
+	assert.ok(text.length > 300);
 	assert.match(html, /<link rel="canonical" href="https:\/\/soyalejo\.com\/">/);
 	assert.match(html, /<meta property="og:type" content="website">/);
 
@@ -92,13 +100,21 @@ test("German home page keeps the language toggle", async () => {
 	assert.match(html, /Hi, ich bin/);
 	assert.match(html, /<strong[^>]*>Softwareentwickler<\/strong> in Berlin/);
 	assert.match(html, /href="\/\?lang=de"/);
-	assert.match(html, /Backend-Services, Automatisierung und Infrastruktur\. Ex-Gründer\. 42 Berlin\./);
+	const text = plainText(html);
+	assert.match(text, /Ich baue Backend-Systeme, Integrationen und Automatisierungen/);
+	assert.match(
+		text,
+		/Aktuell suche ich nach Möglichkeiten in Backend, DevOps, Integrationen, Automatisierung und Forward-Deployed-Engineering\s*,\s*einschließlich Praktika\./,
+	);
+	assert.match(text, /Ich bin über das Business zur Software gekommen/);
+	assert.match(text, /Sieh dir meine Karriere-Timeline an, um den gesamten Weg zu sehen\./);
 
 	const markdown = await fetchPage("/?lang=de", "text/markdown");
 	const body = await markdown.text();
 	assert.equal(markdown.status, 200);
-	assert.match(body, /^# Alejandro Ramírez/m);
-	assert.match(body, /Ich arbeite bei Ko Kitchen/);
+	assert.match(body, /^# Hi, ich bin Alejandro Ramírez, Softwareentwickler in Berlin\./m);
+	assert.match(body, /Ich baue Backend-Systeme/);
+	assert.match(body, /Karriere-Timeline/);
 });
 
 test("homepage negotiates Markdown and honors specific exclusions", async () => {
@@ -106,7 +122,10 @@ test("homepage negotiates Markdown and honors specific exclusions", async () => 
 	assert.equal(markdown.status, 200);
 	assert.equal(markdown.headers.get("content-type"), "text/markdown; charset=utf-8");
 	assert.ok(hasVaryAccept(markdown));
-	assert.match(await markdown.text(), /^# Alejandro Ramírez/m);
+	assert.match(
+		await markdown.text(),
+		/^# Hi, I’m Alejandro Ramírez, a software engineer in Berlin\./m,
+	);
 
 	const wildcard = await fetchPage("/", "text/html;q=0, */*;q=1");
 	assert.equal(wildcard.status, 200);

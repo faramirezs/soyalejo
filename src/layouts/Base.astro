@@ -33,7 +33,7 @@ const navigationItems = [
 const siteUrl = Astro.site || new URL("https://soyalejo.com");
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
 const socialImage = new URL(
-	image || "/favicon.jpg",
+	image || "/alejandro-avatar.jpg",
 	siteUrl,
 ).href;
 const personSchema = {
@@ -94,7 +94,7 @@ const pageCtx = createPublicPageContext({
 			<script is:inline type="application/ld+json" set:html={JSON.stringify(personSchema)} />
 		)}
 		<Font cssVariable="--font-app" preload />
-		<link rel="icon" type="image/jpeg" sizes="1024x1024" href="/favicon.jpg" />
+		<link rel="icon" type="image/jpeg" sizes="1024x1024" href="/alejandro-avatar.jpg" />
 		<link rel="describedby" href="/llms.txt" />
 		<script is:inline>
 			// Apply an explicit saved choice before paint. Without one, the

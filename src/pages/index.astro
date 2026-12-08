@@ -4,30 +4,34 @@ import { markdownResponse } from "../lib/markdown";
 
 const isGerman = Astro.url.searchParams.get("lang") === "de";
 
-const markdownEn = `# Alejandro Ramírez
+const markdownEn = `# Hi, I’m Alejandro Ramírez, a software engineer in Berlin.
 
-Software engineer in Berlin. Backend services, automation, and infrastructure. Ex-founder. 42 Berlin.
+I build backend systems, integrations, and automations, along with the infrastructure that keeps them running reliably. I’m currently looking for opportunities in **Backend, DevOps, integrations, automation, and forward-deployed engineering**, including internships.
 
-I work at Ko Kitchen, where I build the membership platform and the accounting automation behind it. Before that, I co-founded JurisDATA, where an automated intake and guidance workflow helped more than 50,000 people. At 42 Berlin, I studied C, C++, Unix, networking, concurrency, and systems programming.
+I enjoy working close to customers and internal teams, turning real operational problems into working software. I challenge assumptions thoughtfully, build prototypes early, and use feedback and real data to iterate towards meaningful solutions.
 
-I am at my best when a system is unclear, repetitive, or fragile. I find what is breaking, take ownership, and ship something people can rely on.
+I came to software from business, not the other way around. I studied Management Engineering and co-founded two startups: **Impulso Raiz**, a B2B SaaS venture for real estate businesses, and **JurisDATA**, a legal-tech startup that helped more than 50,000 people access case-specific information about traffic fines. I also served on a municipal council, working on public budgets and oversight.
 
-[See my work](https://soyalejo.com/work)
+In 2024, I went all in on software engineering at **42 Berlin**, completing 1,870 hours of project-based training across 24 projects in C, C++, Unix, networking, concurrency, and systems programming, within a peer-to-peer learning environment.
 
-Find me on [GitHub](https://github.com/faramirezs), [LinkedIn](https://www.linkedin.com/in/alejandro-ramirez-automation/), or [email](mailto:faramirezs@gmail.com).
+Today, at **Ko Kitchen**, I built the membership platform end to end and developed the accounting automations connecting payments, supplier invoices, and reconciliation. I also built human-in-the-loop review queues that flag uncertain data before it reaches the books.
+
+See my [career timeline](https://soyalejo.com/work) for the full path.
 `;
 
-const markdownDe = `# Alejandro Ramírez
+const markdownDe = `# Hi, ich bin Alejandro Ramírez, Softwareentwickler in Berlin.
 
-Softwareentwickler in Berlin. Backend-Services, Automatisierung und Infrastruktur. Ex-Gründer. 42 Berlin.
+Ich baue Backend-Systeme, Integrationen und Automatisierungen sowie die Infrastruktur, die sie zuverlässig am Laufen hält. Aktuell suche ich nach Möglichkeiten in **Backend, DevOps, Integrationen, Automatisierung und Forward-Deployed-Engineering**, einschließlich Praktika.
 
-Ich arbeite bei Ko Kitchen, wo ich die Membership-Plattform und die Buchhaltungsautomatisierung dahinter baue. Davor habe ich JurisDATA mitgegründet, wo ein automatisierter Intake- und Beratungs-Workflow mehr als 50.000 Menschen geholfen hat. An der 42 Berlin habe ich C, C++, Unix, Netzwerke, Nebenläufigkeit und Systemprogrammierung studiert.
+Ich arbeite gern eng mit Kundinnen und Kunden sowie internen Teams zusammen und verwandle echte operative Probleme in funktionierende Software. Ich hinterfrage Annahmen sorgfältig, baue früh Prototypen und nutze Feedback und echte Daten, um iterativ zu sinnvollen Lösungen zu gelangen.
 
-Ich bin am besten, wenn ein System unklar, repetitiv oder fragil ist. Ich finde heraus, was bricht, übernehme Verantwortung und liefere etwas, auf das man sich verlassen kann.
+Ich bin über das Business zur Software gekommen, nicht umgekehrt. Ich habe Management Engineering studiert und zwei Startups mitgegründet: **Impulso Raiz**, ein B2B-SaaS-Unternehmen für Immobilienfirmen, und **JurisDATA**, ein Legal-Tech-Startup, das mehr als 50.000 Menschen geholfen hat, fallbezogene Informationen zu Verkehrsstrafen zu erhalten. Außerdem war ich Mitglied eines Gemeinderats und habe mich mit öffentlichen Haushalten und Aufsicht beschäftigt.
 
-[Meine Arbeit](https://soyalejo.com/work)
+2024 habe ich mich voll und ganz auf Software Engineering bei **42 Berlin** eingelassen und dabei 1.870 Stunden projektbasiertes Training in 24 Projekten zu C, C++, Unix, Netzwerken, Nebenläufigkeit und Systemprogrammierung in einer Peer-to-Peer-Lernumgebung absolviert.
 
-Du findest mich auf [GitHub](https://github.com/faramirezs), [LinkedIn](https://www.linkedin.com/in/alejandro-ramirez-automation/) oder per [E-Mail](mailto:faramirezs@gmail.com).
+Bei **Ko Kitchen** habe ich die Membership-Plattform von Anfang bis Ende gebaut und die Buchhaltungsautomatisierungen entwickelt, die Zahlungen, Lieferantenrechnungen und Kontenabstimmung verbinden. Außerdem habe ich Human-in-the-Loop-Review-Queues gebaut, die unsichere Daten kennzeichnen, bevor sie in die Bücher gelangen.
+
+Sieh dir meine [Karriere-Timeline](https://soyalejo.com/work) an, um den gesamten Weg zu sehen.
 `;
 
 const markdownPage = Astro.locals.prefersMarkdown
@@ -44,7 +48,7 @@ if (markdownPage) return markdownPage;
 					Hi, ich bin{" "}
 					<img
 						class="avatar"
-						src="/favicon.jpg"
+						src="/alejandro-avatar.jpg"
 						alt=""
 						width="1024"
 						height="1024"
@@ -53,32 +57,45 @@ if (markdownPage) return markdownPage;
 					<strong>Softwareentwickler</strong> in Berlin.
 				</h1>
 
-				<p>Backend-Services, Automatisierung und Infrastruktur. Ex-Gründer. 42 Berlin.</p>
-
 				<p>
-					Ich arbeite bei <strong>Ko Kitchen</strong>, wo ich die Membership-Plattform und die
-					Buchhaltungsautomatisierung dahinter baue. Davor habe ich{" "}
-					<strong>JurisDATA</strong> mitgegründet, wo ein automatisierter Intake- und
-					Beratungs-Workflow mehr als <strong>50.000 Menschen</strong> geholfen hat. An der{" "}
-					<strong>42 Berlin</strong> habe ich C, C++, Unix, Netzwerke, Nebenläufigkeit und
-					Systemprogrammierung studiert.
+					Ich baue Backend-Systeme, Integrationen und Automatisierungen sowie die
+					Infrastruktur, die sie zuverlässig am Laufen hält. Aktuell suche ich nach
+					Möglichkeiten in <strong>Backend, DevOps, Integrationen, Automatisierung und Forward-Deployed-Engineering</strong>, einschließlich Praktika.
 				</p>
 
 				<p>
-					Ich bin am besten, wenn ein System unklar, repetitiv oder fragil ist. Ich finde
-					heraus, was bricht, übernehme Verantwortung und liefere etwas, auf das man sich
-					verlassen kann.
+					Ich arbeite gern eng mit Kundinnen und Kunden sowie internen Teams zusammen und
+					verwandle echte operative Probleme in funktionierende Software. Ich hinterfrage
+					Annahmen sorgfältig, baue früh Prototypen und nutze Feedback und echte Daten, um
+					iterativ zu sinnvollen Lösungen zu gelangen.
 				</p>
 
 				<p>
-					<a class="work-link" href="/work">Meine Arbeit →</a>
+					Ich bin über das Business zur Software gekommen, nicht umgekehrt. Ich habe
+					Management Engineering studiert und zwei Startups mitgegründet:{" "}
+					<strong>Impulso Raiz</strong>, ein B2B-SaaS-Unternehmen für Immobilienfirmen,
+					und <strong>JurisDATA</strong>, ein Legal-Tech-Startup, das mehr als 50.000
+					Menschen geholfen hat, fallbezogene Informationen zu Verkehrsstrafen zu erhalten.
+					Außerdem war ich Mitglied eines Gemeinderats und habe mich mit öffentlichen
+					Haushalten und Aufsicht beschäftigt.
 				</p>
 
-				<p class="contact">
-					Du findest mich auf <a href="https://github.com/faramirezs">GitHub</a>,{" "}
-					<a href="https://www.linkedin.com/in/alejandro-ramirez-automation/">LinkedIn</a> oder
-					per <a href="mailto:faramirezs@gmail.com">E-Mail</a>.
+				<p>
+					2024 habe ich mich voll und ganz auf Software Engineering bei{" "}
+					<strong>42 Berlin</strong> eingelassen und dabei 1.870 Stunden projektbasiertes
+					Training in 24 Projekten zu C, C++, Unix, Netzwerken, Nebenläufigkeit und
+					Systemprogrammierung in einer Peer-to-Peer-Lernumgebung absolviert.
 				</p>
+
+				<p>
+					Bei <strong>Ko Kitchen</strong> habe ich die Membership-Plattform von Anfang bis
+					Ende gebaut und die Buchhaltungsautomatisierungen entwickelt, die Zahlungen,
+					Lieferantenrechnungen und Kontenabstimmung verbinden. Außerdem habe ich
+					Human-in-the-Loop-Review-Queues gebaut, die unsichere Daten kennzeichnen, bevor sie
+					in die Bücher gelangen.
+				</p>
+
+				<p>Sieh dir meine <a class="work-link" href="/work">Karriere-Timeline</a> an, um den gesamten Weg zu sehen.</p>
 			</>
 		) : (
 			<>
@@ -86,7 +103,7 @@ if (markdownPage) return markdownPage;
 					Hi, I’m{" "}
 					<img
 						class="avatar"
-						src="/favicon.jpg"
+						src="/alejandro-avatar.jpg"
 						alt=""
 						width="1024"
 						height="1024"
@@ -94,29 +111,44 @@ if (markdownPage) return markdownPage;
 					<strong>Alejandro Ramírez</strong>, a <strong>software engineer</strong> in Berlin.
 				</h1>
 
-				<p>Backend services, automation, and infrastructure. Ex-founder. 42 Berlin.</p>
-
 				<p>
-					I work at <strong>Ko Kitchen</strong>, where I build the membership platform and the
-					accounting automation behind it. Before that, I co-founded{" "}
-					<strong>JurisDATA</strong>, where an automated intake and guidance workflow helped
-					more than <strong>50,000 people</strong>. At <strong>42 Berlin</strong>, I studied C,
-					C++, Unix, networking, concurrency, and systems programming.
+					I build backend systems, integrations, and automations, along with the
+					infrastructure that keeps them running reliably. I’m currently looking for
+					opportunities in <strong>Backend, DevOps, integrations, automation, and forward-deployed engineering</strong>, including internships.
 				</p>
 
 				<p>
-					I’m at my best when a system is unclear, repetitive, or fragile. I find what is
-					breaking, take ownership, and ship something people can rely on.
+					I enjoy working close to customers and internal teams, turning real operational
+					problems into working software. I challenge assumptions thoughtfully, build
+					prototypes early, and use feedback and real data to iterate towards meaningful
+					solutions.
 				</p>
 
 				<p>
-					<a class="work-link" href="/work">See my work →</a>
+					I came to software from business, not the other way around. I studied Management
+					Engineering and co-founded two startups: <strong>Impulso Raiz</strong>, a B2B SaaS
+					venture for real estate businesses, and <strong>JurisDATA</strong>, a legal-tech
+					startup that helped more than 50,000 people access case-specific information about
+					traffic fines. I also served on a municipal council, working on public budgets and
+					oversight.
 				</p>
 
-				<p class="contact">
-					Find me on <a href="https://github.com/faramirezs">GitHub</a>,{" "}
-					<a href="https://www.linkedin.com/in/alejandro-ramirez-automation/">LinkedIn</a>, or{" "}
-					<a href="mailto:faramirezs@gmail.com">email</a>.
+				<p>
+					In 2024, I went all in on software engineering at <strong>42 Berlin</strong>,
+					completing 1,870 hours of project-based training across 24 projects in C, C++, Unix,
+					networking, concurrency, and systems programming, within a peer-to-peer learning
+					environment.
+				</p>
+
+				<p>
+					Today, at <strong>Ko Kitchen</strong>, I built the membership platform end to end
+					and developed the accounting automations connecting payments, supplier invoices,
+					and reconciliation. I also built human-in-the-loop review queues that flag uncertain
+					data before it reaches the books.
+				</p>
+
+				<p>
+					See my <a class="work-link" href="/work">career timeline</a> for the full path.
 				</p>
 			</>
 		)}
@@ -167,13 +199,6 @@ if (markdownPage) return markdownPage;
 
 	.work-link {
 		font-weight: 700;
-	}
-
-	.contact {
-		margin-top: var(--spacing-2xl);
-		color: var(--color-muted);
-		border-top: 1px solid var(--color-border);
-		padding-top: var(--spacing-xl);
 	}
 
 	@media (max-width: 768px) {
