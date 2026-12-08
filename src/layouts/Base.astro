@@ -159,7 +159,8 @@ const pageCtx = createPublicPageContext({
 						}
 					</span>
 					<p class="footer-tagline">
-						{settings?.tagline || "Design & Development"}
+						{settings?.tagline ||
+							"Software engineer in Berlin. Backend services, automation, and infrastructure. Ex-founder. 42 Berlin."}
 					</p>
 				</div>
 				<nav class="footer-links" aria-label="Footer navigation">
@@ -347,6 +348,11 @@ const pageCtx = createPublicPageContext({
 				display: flex;
 				justify-content: space-between;
 				align-items: flex-start;
+				gap: var(--spacing-xl);
+			}
+
+			.footer-brand {
+				min-width: 0;
 			}
 
 			.footer-logo {
@@ -374,6 +380,7 @@ const pageCtx = createPublicPageContext({
 				justify-content: flex-end;
 				gap: var(--spacing-md);
 				font-size: var(--font-size-sm);
+				flex-shrink: 0;
 			}
 
 			.footer-links a {
